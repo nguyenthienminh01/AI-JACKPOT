@@ -1,0 +1,152 @@
+[
+  {
+    "round": 1,
+    "numbers": [
+      22,
+      34,
+      41,
+      43,
+      47,
+      51
+    ],
+    "reasoning": "[MonteCarlo] Dựa trên phân tích tần suất, các số 51, 41 và 43 là những số \"hot\" xuất hiện thường xuyên trong lịch sử xổ số gần đây. Các số này có khả năng cao hơn trong việc xuất hiện trong các lần quay tiếp theo. Bên cạnh đó, 22, 34 và 47 cũng được chọn để tăng cơ hội trúng thưởng, vì chúng có tần suất xuất hiện đáng kể và không phải là những số quá phổ biến.",
+    "lottery_game": "Power655",
+    "strategy": "MonteCarlo",
+    "prediction_date": "01-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      16,
+      22,
+      34,
+      41,
+      43,
+      51
+    ],
+    "reasoning": "[Frequency] Dựa trên phân tích tần suất, tôi đã chọn các số nóng như 51, 41, 43, 22 và 34, kết hợp với một số lạnh 16 để tạo sự cân bằng. Các số này có xu hướng xuất hiện nhiều trong các lần quay trước, do đó có khả năng cao sẽ xuất hiện trong các lần quay tiếp theo.",
+    "lottery_game": "Power655",
+    "strategy": "Frequency",
+    "prediction_date": "01-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      22,
+      34,
+      41,
+      43,
+      47,
+      51
+    ],
+    "reasoning": "[RAG] Dựa trên phân tích tần suất, các số 51, 41, 43, 22, 34, và 47 đều nằm trong danh sách số \"hot\" (tức là số được rút ra nhiều lần gần đây). Theo sách \"How to Win More Strategies for Increasing a Lottery Win\" của Norbert Henze và Hans Riedwyl, việc chọn các số \"hot\" có thể giúp cải thiện cơ hội trúng thưởng hơn so với việc chọn số ngẫu nhiên.",
+    "lottery_game": "Power655",
+    "strategy": "RAG",
+    "prediction_date": "01-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      22,
+      34,
+      41,
+      43,
+      47,
+      51
+    ],
+    "reasoning": "[HistoricalPattern] Dựa trên phân tích tần suất, các số nóng (hot) như 51, 41, 43, 22, 34 và 47 đã xuất hiện nhiều lần trong dữ liệu lịch sử. Các số này thể hiện xu hướng xuất hiện cao hơn so với các số khác, do đó có khả năng cao hơn trong các kỳ quay tiếp theo.",
+    "lottery_game": "Power655",
+    "strategy": "HistoricalPattern",
+    "prediction_date": "01-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      22,
+      34,
+      41,
+      43,
+      47,
+      51
+    ],
+    "reasoning": "[AdvancedAnalysis] Dựa trên phân tích tần suất, các số 51, 41, 43, 22, 34 và 47 nằm trong danh sách các số \"hot\" (thường xuyên xuất hiện) trong lịch sử xổ số gần đây. Sự lựa chọn này giúp tối ưu hóa khả năng trúng thưởng dựa trên các số có tần suất cao.",
+    "lottery_game": "Power655",
+    "strategy": "AdvancedAnalysis",
+    "prediction_date": "01-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      4,
+      7,
+      10,
+      19,
+      20,
+      24
+    ],
+    "reasoning": "[MonteCarlo] Dựa trên phân tích tần suất, các số này bao gồm những số \"hot\" (tần suất cao) như 10, 20, 4, 7, 19 và một số \"cold\" (tần suất thấp) là 24. Việc chọn những số này có thể tạo ra sự cân bằng giữa các số thường xuất hiện và những số ít được chọn, từ đó tạo ra xác suất tốt hơn cho việc dự đoán.",
+    "lottery_game": "Mega645",
+    "strategy": "MonteCarlo",
+    "prediction_date": "01-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      4,
+      7,
+      10,
+      19,
+      20,
+      34
+    ],
+    "reasoning": "[Frequency] Dựa trên phân tích tần suất, tôi đã chọn 6 số bao gồm các số nóng (10, 20, 4, 7, 19) và một số lạnh (34). Những số nóng là những số thường xuyên xuất hiện trong các lần quay gần đây, trong khi số lạnh là những số ít xuất hiện, tạo sự cân bằng và tăng khả năng trúng thưởng.",
+    "lottery_game": "Mega645",
+    "strategy": "Frequency",
+    "prediction_date": "01-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      4,
+      7,
+      10,
+      19,
+      20,
+      24
+    ],
+    "reasoning": "[RAG] Dựa trên phân tích tần suất, các số 10, 20, 4, 7, 19 và 24 xuất hiện thường xuyên trong các kết quả xổ số gần đây. Theo sách \"How to Win More Strategies for Increasing a Lottery Win\", việc chọn số dựa trên tần suất có thể mang lại lợi thế, mặc dù không có cách nào đảm bảo chiến thắng. Hơn nữa, các số này không nằm trong danh sách \"cold\" (những số ít xuất hiện) và có khả năng cao hơn để được rút trong tương lai gần.",
+    "lottery_game": "Mega645",
+    "strategy": "RAG",
+    "prediction_date": "01-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      4,
+      7,
+      10,
+      19,
+      20,
+      24
+    ],
+    "reasoning": "[HistoricalPattern] Dựa trên phân tích tần suất, các số 10, 20, 4, 7, 19, và 24 được xác định là những số \"hot\" (thường xuất hiện nhiều trong thời gian gần đây), trong khi các số 34, 37, 36, 40, 39, 38, 41, 42, 43, và 44 là những số \"cold\" (ít xuất hiện). Việc chọn các số \"hot\" có thể tăng khả năng trúng thưởng dựa trên xu hướng hiện tại của xổ số.",
+    "lottery_game": "Mega645",
+    "strategy": "HistoricalPattern",
+    "prediction_date": "01-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      4,
+      7,
+      10,
+      19,
+      20,
+      24
+    ],
+    "reasoning": "[AdvancedAnalysis] Dựa trên phân tích tần suất, các số 10, 20, 4, 7, 19 và 24 được xác định là số \"hot\", có tần suất xuất hiện cao trong thời gian qua. Các số \"cold\" như 34, 37, 36, 40, 39, 38, 41, 42, 43, 44 có thể ít khả năng xuất hiện hơn trong thời gian tới. Do đó, lựa chọn các số \"hot\" giúp tăng cơ hội trúng thưởng.",
+    "lottery_game": "Mega645",
+    "strategy": "AdvancedAnalysis",
+    "prediction_date": "01-12-2025"
+  }
+]

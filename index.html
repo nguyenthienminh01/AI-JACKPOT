@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vietlott AI Predictions - Dự Đoán Xổ Số</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">🎰 Vietlott AI Predictions</h1>
+                <p class="subtitle">Dự đoán xổ số bằng AI đa chiến lược</p>
+            </div>
+        </header>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="latest">Dự đoán mới nhất</button>
+            <button class="tab-btn" data-tab="history">Lịch sử dự đoán</button>
+        </div>
+
+        <!-- Latest Results Display -->
+        <div id="latestResults" class="latest-results"></div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-group">
+                <label>Loại xổ số:</label>
+                <div class="button-group" id="gameFilter">
+                    <button class="filter-btn active" data-game="all">Tất cả</button>
+                    <button class="filter-btn" data-game="Power655">Power 6/55</button>
+                    <button class="filter-btn" data-game="Mega645">Mega 6/45</button>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>AI Agent:</label>
+                <select id="agentFilter" class="agent-select">
+                    <option value="all">Tất cả AI</option>
+                </select>
+            </div>
+
+            <div class="filter-group" id="dateFilters" style="display: none;">
+                <label>Thời gian:</label>
+                <div class="date-inputs">
+                    <input type="date" id="fromDate" class="date-input">
+                    <span class="date-separator">-</span>
+                    <input type="date" id="toDate" class="date-input">
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Đang tải dự đoán...</p>
+        </div>
+
+        <!-- Results Grid -->
+        <div id="results" class="results-grid"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <p>⚠️ Không tìm thấy dự đoán nào</p>
+            <small>Hãy chạy <code>run_agents.bat</code> để tạo dự đoán</small>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
