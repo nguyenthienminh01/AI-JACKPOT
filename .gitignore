@@ -29,6 +29,8 @@ MANIFEST
 
 # Virtual environments
 venv/
+venv2/
+myenv/
 ENV/
 env/
 .venv
