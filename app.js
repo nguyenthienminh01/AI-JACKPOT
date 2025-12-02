@@ -8,7 +8,8 @@ let filteredPredictions = [];
 let availableAgents = new Set();
 let lotteryResults = {
     'Power655': {},
-    'Mega645': {}
+    'Mega645': {},
+    'Max3DPro': {}
 };
 let currentTab = 'latest'; // 'latest' or 'history'
 
@@ -159,13 +160,15 @@ async function loadPredictions() {
 // Load lottery results from CSV
 async function loadResults() {
     try {
-        const [megaRes, powerRes] = await Promise.all([
+        const [megaRes, powerRes, max3dRes] = await Promise.all([
             fetch(`${RESULTS_DATA_PATH}mega645_results.csv`).then(r => r.text()),
-            fetch(`${RESULTS_DATA_PATH}power655_results.csv`).then(r => r.text())
+            fetch(`${RESULTS_DATA_PATH}power655_results.csv`).then(r => r.text()),
+            fetch(`${RESULTS_DATA_PATH}max3dpro_results.csv`).then(r => r.text())
         ]);
 
         parseCSV(megaRes, 'Mega645');
         parseCSV(powerRes, 'Power655');
+        parseCSV(max3dRes, 'Max3DPro');
     } catch (error) {
         console.error('Error loading results:', error);
     }
@@ -191,6 +194,11 @@ function parseCSV(csvText, type) {
             // Numbers are at indices 3, 4, 5, 6, 7, 8
             const numbers = parts.slice(3, 9).map(n => parseInt(n));
             lotteryResults['Mega645'][normalizedDate] = numbers;
+        } else if (type === 'Max3DPro') {
+            // Max 3D Pro: date,n1,n2,n3,...,n330
+            // Just take first 6 numbers for display (indices 1-6)
+            const numbers = parts.slice(1, 7).map(n => parseInt(n));
+            lotteryResults['Max3DPro'][normalizedDate] = numbers;
         } else {
             // Power 6/55: date,jackpot1,jackpot2,bonus,n1,n2,n3,n4,n5,n6
             // Main numbers: n1-n6 (indices 4-9)
@@ -263,7 +271,7 @@ function displayLatestResults() {
     container.style.display = 'grid';
 
     // Get latest results for each game
-    const games = ['Mega645', 'Power655'];
+    const games = ['Mega645', 'Power655', 'Max3DPro'];
     let html = '';
 
     games.forEach(game => {
@@ -273,11 +281,11 @@ function displayLatestResults() {
         if (dates.length > 0) {
             const latestDate = dates[0];
             const result = results[latestDate];
-            const gameName = game === 'Power655' ? 'Power 6/55' : 'Mega 6/45';
+            const gameName = game === 'Power655' ? 'Power 6/55' : (game === 'Mega645' ? 'Mega 6/45' : 'Max 3D Pro');
             const badgeClass = game.toLowerCase();
 
             let ballsHtml = '';
-            if (game === 'Mega645') {
+            if (game === 'Mega645' || game === 'Max3DPro') {
                 ballsHtml = result.map(n => `<div class="result-ball">${String(n).padStart(2, '0')}</div>`).join('');
             } else {
                 ballsHtml = result.main.map(n => `<div class="result-ball">${String(n).padStart(2, '0')}</div>`).join('');
@@ -336,7 +344,7 @@ function displayPredictions() {
 // Create prediction card HTML
 function createPredictionCard(prediction) {
     const gameBadgeClass = prediction.lottery_game.toLowerCase();
-    const gameDisplayName = prediction.lottery_game === 'Power655' ? 'Power 6/55' : 'Mega 6/45';
+    const gameDisplayName = prediction.lottery_game === 'Power655' ? 'Power 6/55' : (prediction.lottery_game === 'Mega645' ? 'Mega 6/45' : 'Max 3D Pro');
 
     let reasoning = prediction.reasoning || 'Không có lý do phân tích';
     reasoning = reasoning.replace(/^\[.*?\]\s*/, '');
@@ -349,7 +357,7 @@ function createPredictionCard(prediction) {
             let matches = 0;
             let isBonusMatch = false;
 
-            if (prediction.lottery_game === 'Mega645') {
+            if (prediction.lottery_game === 'Mega645' || prediction.lottery_game === 'Max3DPro') {
                 // Result is array of 6 numbers
                 matches = prediction.numbers.filter(n => result.includes(n)).length;
             } else {
@@ -392,7 +400,7 @@ function createPredictionCard(prediction) {
         if (currentTab === 'history') {
             const result = lotteryResults[prediction.lottery_game][prediction.prediction_date];
             if (result) {
-                if (prediction.lottery_game === 'Mega645') {
+                if (prediction.lottery_game === 'Mega645' || prediction.lottery_game === 'Max3DPro') {
                     isMatched = result.includes(num);
                 } else {
                     isMatched = result.main.includes(num) || result.bonus === num;

@@ -688,5 +688,80 @@
     "lottery_game": "Mega645",
     "strategy": "AdvancedAnalysis",
     "prediction_date": "01-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      1,
+      3,
+      4,
+      5,
+      8,
+      9
+    ],
+    "reasoning": "[MonteCarlo] Với vai trò chuyên gia xổ số, chúng tôi đã tiến hành phân tích chi tiết dữ liệu lịch sử và áp dụng chiến lược Mô phỏng Monte Carlo để đưa ra dự đoán.\n\n1.  **Phân tích Dữ liệu Lịch sử:**\n    *   Chúng tôi đã xem xét dữ liệu của 5 kỳ quay số gần nhất. Do 4 kỳ quay ngày 29-11-2025 có kết quả hoàn toàn giống nhau, chúng tôi đã xử lý dữ liệu này như 2 kỳ quay số riêng biệt (29-11-2025 và 27-11-2025) để tránh làm lệch quá mức tần suất xuất hiện của các số.\n    *   Các số được trích xuất và chỉ tập trung vào phạm vi từ 1 đến 9, theo yêu cầu của bài toán.\n    *   Thống kê tần suất thô từ dữ liệu lịch sử (tổng cộng từ 2 kỳ quay):\n        *   Số 1: 6 lần\n        *   Số 2: 5 lần\n        *   Số 3: 10 lần\n        *   Số 4: 6 lần\n        *   Số 5: 6 lần\n        *   Số 6: 1 lần\n        *   Số 7: 0 lần\n        *   Số 8: 14 lần\n        *   Số 9: 8 lần\n    *   Thống kê tần suất \"hot\" và \"cold\" được cung cấp (ví dụ: `{'hot': [3, 5, 7, 2, 9, 0, 6, 8, 4, 1]}`) đã được tham khảo, nhưng để xây dựng mô hình xác suất chính xác và có cơ sở hơn, chúng tôi ưu tiên phân tích trực tiếp từ dữ liệu thô.\n\n2.  **Xây dựng Phân phối Xác suất có Trọng số:**\n    *   Để đảm bảo tất cả các số từ 1 đến 9 đều có cơ hội được chọn (ngay cả những số ít xuất hiện hoặc chưa xuất hiện như số 7), chúng tôi đã áp dụng phương pháp làm mịn Laplace (cộng thêm 1 vào tần suất của mỗi số). Điều này tạo ra một phân phối xác suất có trọng số cho việc lấy mẫu:\n        *   Số 1: 7\n        *   Số 2: 6\n        *   Số 3: 11\n        *   Số 4: 7\n        *   Số 5: 7\n        *   Số 6: 2\n        *   Số 7: 1\n        *   Số 8: 15 (có trọng số cao nhất)\n        *   Số 9: 9\n\n3.  **Mô phỏng Monte Carlo và Lấy mẫu Ngẫu nhiên:**\n    *   Chúng tôi sử dụng chiến lược Mô phỏng Monte Carlo, thực hiện quá trình lấy mẫu ngẫu nhiên có trọng số từ phân phối xác suất đã xây dựng.\n    *   Quá trình lấy mẫu được lặp lại cho đến khi chọn được 6 số khác nhau, đảm bảo tính duy nhất và không tuần tự.\n    *   Phương pháp này đảm bảo tính ngẫu nhiên trong việc lựa chọn, đồng thời ưu tiên các số có tần suất xuất hiện cao hơn trong lịch sử mà không tạo ra các mẫu số quá rõ ràng hay dễ đoán. Nó cân bằng giữa xu hướng lịch sử và sự bất ngờ của xổ số.\n\nDựa trên phân tích và mô phỏng trên, chúng tôi dự đoán 6 số may mắn cho kỳ quay số sắp tới.",
+    "lottery_game": "Max3DPro",
+    "strategy": "MonteCarlo",
+    "prediction_date": "02-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      1,
+      3,
+      4,
+      5,
+      7,
+      8
+    ],
+    "reasoning": "[Frequency] Dựa trên phân tích tần suất xuất hiện của các số từ dữ liệu lịch sử 5 kỳ gần nhất (từ 1 đến 9), chúng tôi đã chọn các số nóng như 08 (tần suất cao nhất), 03 và 01 (tần suất cao) để nắm bắt các xu hướng lặp lại. Đồng thời, để tạo sự cân bằng xác suất và dự đoán khả năng xuất hiện của các số ít gặp hơn, chúng tôi đã bổ sung các số ấm là 04, 05 và đặc biệt là số lạnh 07 (chưa từng xuất hiện trong lịch sử). Sự kết hợp này nhằm tối ưu hóa cơ hội thắng dựa trên cả xu hướng phổ biến và yếu tố bất ngờ.",
+    "lottery_game": "Max3DPro",
+    "strategy": "Frequency",
+    "prediction_date": "02-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      1,
+      3,
+      5,
+      6,
+      8,
+      9
+    ],
+    "reasoning": "[RAG] Dựa trên các nguyên tắc khoa học về xổ số, việc dự đoán các số trúng thưởng dựa vào dữ liệu lịch sử hoặc phân tích tần suất các 'số nóng'/'số lạnh' là không thể và không có cơ sở khoa học. Theo sách \"How to Win More Strategies for Increasing a Lottery Win\" của Norbert Henze và Hans Riedwyl [1], việc cố gắng cải thiện cơ hội thắng bằng cách thống kê số hoặc chọn số nóng/lạnh là vô nghĩa và không hiệu quả. Tương tự, sách \"How to Win Lotteries, Sweepstakes, and Contests in the 21st Century\" của Steve Ledoux [2] cũng khẳng định rằng không thể dự đoán bộ số tiếp theo dựa trên dữ liệu gần đây, vì các con số xổ số xuất hiện một cách ngẫu nhiên.\n\nVì vậy, cách tiếp cận hợp lý nhất được các chuyên gia khuyến nghị là chọn các số một cách ngẫu nhiên. Phương pháp này tương tự như các hệ thống \"Quick Pick\" hoặc \"Easy Pick\", nơi một máy tính sử dụng bộ tạo số ngẫu nhiên để chọn ra các con số, như được đề cập trong sách \"How to Win More Strategies for Increasing a Lottery Win\" [3]. Các số được đưa ra ở trên (1, 3, 5, 6, 8, 9) là một tập hợp các số ngẫu nhiên được chọn trong phạm vi từ 1 đến 9.",
+    "lottery_game": "Max3DPro",
+    "strategy": "RAG",
+    "prediction_date": "02-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      1,
+      2,
+      3,
+      4,
+      8,
+      9
+    ],
+    "reasoning": "[HistoricalPattern] Dựa trên phân tích tần suất xuất hiện của các số trong dữ liệu lịch sử 5 kỳ gần nhất, chúng tôi đã chọn ra 6 số có khả năng cao. Cụ thể:\n*   **Số 8**: Là số có tần suất xuất hiện cao nhất (37 lần), cho thấy đây là con số \"nóng\" và rất đáng chú ý.\n*   **Số 1**: Đứng thứ hai về tần suất (25 lần), là một lựa chọn mạnh mẽ dựa trên lịch sử.\n*   **Số 3 và Số 9**: Cả hai đều có tần suất xuất hiện cao (22 lần mỗi số), thể hiện sự ổn định trong các kỳ quay.\n*   **Số 2**: Có tần suất khá cao (17 lần), tiếp tục củng cố nhóm các số thường xuyên xuất hiện.\n*   **Số 4**: Với tần suất trung bình (15 lần), được chọn để cân bằng và đa dạng hóa bộ số, bao gồm các con số không quá \"nóng\" nhưng vẫn hoạt động đều đặn.\nCác số này được lựa chọn để tối ưu hóa khả năng trúng dựa trên dữ liệu thống kê có sẵn, tập trung vào các số có tần suất xuất hiện cao nhất trong phạm vi từ 1 đến 9.",
+    "lottery_game": "Max3DPro",
+    "strategy": "HistoricalPattern",
+    "prediction_date": "02-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      1,
+      3,
+      5,
+      6,
+      8,
+      9
+    ],
+    "reasoning": "[AdvancedAnalysis] Dựa trên phân tích thống kê chuyên sâu từ dữ liệu lịch sử 5 kỳ gần nhất (sau khi đã xem xét ảnh hưởng từ các kỳ lặp lại) và thống kê tần suất, chúng tôi đã chọn ra 6 con số độc đáo từ 1 đến 9 theo chiến lược cân bằng giữa tần suất xuất hiện và nguyên tắc phân tán số, đồng thời tránh các chuỗi số liên tiếp.\n\n1.  **8, 1, 3, 9**: Đây là bốn số có tần suất xuất hiện cao nhất trong toàn bộ dữ liệu lịch sử được cung cấp (lần lượt là 37, 25, 22, 21 lần). Việc lựa chọn các số \"nóng\" này giúp tối ưu hóa khả năng trúng thưởng dựa trên xu hướng lặp lại của dữ liệu quá khứ.\n2.  **5**: Số này có tần suất xuất hiện ở mức trung bình (15 lần) và được chọn để bổ sung vào dãy số, giúp các con số được phân tán rộng hơn, tránh tạo ra các chuỗi số quá gần nhau với các số đã chọn khác (1 và 3).\n3.  **6**: Mặc dù có tần suất xuất hiện thấp (chỉ 1 lần), số 6 được chọn để tăng tính đa dạng và phân tán của dãy số. Nó không phải là số 'lạnh' hoàn toàn (tần suất 0 như số 7) và việc đưa vào một số ít xuất hiện hơn có thể phản ánh một số 'đến lượt' xuất hiện trong các kỳ tiếp theo. Lựa chọn này cũng tuân thủ yêu cầu về việc không dự đoán chuỗi số liên tiếp như 1, 2, 3, 4, 5, 6, thay vào đó là tìm các số rải rác.",
+    "lottery_game": "Max3DPro",
+    "strategy": "AdvancedAnalysis",
+    "prediction_date": "02-12-2025"
   }
 ]

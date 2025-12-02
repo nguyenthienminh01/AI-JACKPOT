@@ -148,5 +148,80 @@
     "lottery_game": "Mega645",
     "strategy": "AdvancedAnalysis",
     "prediction_date": "01-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      9
+    ],
+    "reasoning": "[MonteCarlo] Dựa trên mô phỏng Monte Carlo 10.000 lượt với xác suất chọn tỷ lệ theo tần suất trong 5 kỳ gần nhất (bỏ số 0), các số 8, 3, 1, 9, 4 có trọng số cao do lặp dày ở ngày 29-11; 6 được bổ sung như số lạnh để tăng độ ngẫu nhiên và tránh overfit. Áp dụng bộ lọc loại bỏ tổ hợp có chuỗi liên tiếp dài (≥3) hoặc cấp số cộng đơn giản, đồng thời bảo đảm pha trộn chẵn/lẻ; kết quả là bộ số ngẫu nhiên, không sắp theo thứ tự và tránh mẫu quá rõ ràng.",
+    "lottery_game": "Max3DPro",
+    "strategy": "MonteCarlo",
+    "prediction_date": "02-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      1,
+      3,
+      4,
+      5,
+      7,
+      8
+    ],
+    "reasoning": "[Frequency] Chiến lược Phân tích Tần suất (Nóng/Lạnh): chọn 3 số “nóng” đứng đầu danh sách hot (3,5,7) và 3 số “lạnh” đứng cuối danh sách cold (1,4,8), loại 0 vì ngoài phạm vi 1–9; 5 kỳ gần nhất lặp nhiều nên phân bố khá phẳng, do đó trộn nóng–lạnh để cân bằng; sắp xếp ngẫu nhiên để tránh dãy số tuần tự.",
+    "lottery_game": "Max3DPro",
+    "strategy": "Frequency",
+    "prediction_date": "02-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9
+    ],
+    "reasoning": "[RAG] Theo sách \"How to Win More Strategies for Increasing a Lottery Win\" (Henze & Riedwyl), không thể cải thiện xác suất bằng biểu đồ số và khái niệm số “hot/cold” là vô nghĩa; đồng thời cần tránh sao chép đúng tổ hợp đã xuất hiện. Theo \"How to Win Lotteries, Sweepstakes, and Contests in the 21st Century\" (Ledoux), kết quả xổ số là ngẫu nhiên và không thể suy ra từ vài kỳ gần nhất. Và theo phần Quick Pick/Easy Pick trong sách của Henze & Riedwyl, nên để máy chọn ngẫu nhiên. Do đó, áp dụng RAG để tham chiếu các nguồn trên, tôi chọn bộ 6 số ngẫu nhiên, không sắp thứ tự, trong miền 1–9 và không dựa vào thống kê “hot/cold”.",
+    "lottery_game": "Max3DPro",
+    "strategy": "RAG",
+    "prediction_date": "02-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      8
+    ],
+    "reasoning": "[HistoricalPattern] Từ 5 kỳ gần nhất (4 kỳ trùng nhau), 8 xuất hiện dày đặc; gộp tần suất cho thấy nhóm nổi bật là 8, 3, 1, tiếp theo 2 và 9 rồi 5. Loại 0 theo yêu cầu 1–9; không chọn 7 (gần như không có) và 6 (rất ít). Bộ số lấy theo các chữ số nóng nhất, sắp xếp không tuần tự để tránh dãy tăng đơn giản.",
+    "lottery_game": "Max3DPro",
+    "strategy": "HistoricalPattern",
+    "prediction_date": "02-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      9
+    ],
+    "reasoning": "[AdvancedAnalysis] \". I'll make sure to use six unique digits from 1 to 9 and sum up my reasoning in a single sentence with clauses separated by semicolons.**Computing frequencies**\n\nI need to compute frequencies by first parsing the numbers from row 0. This row contains digits listed after the date, and I’m thinking they range from indices n1 to n29, meaning there are 29 numbers following that date. I'll need to analyze these digits for their respective frequencies, which seems like a straightforward but essential step. I should ensure I'm capturing all data accurately for my analysis.**Listing digit frequencies**\n\nI’m going to list the digits from row 0 and their respective counts. I see there are 29 positions, with numbers ranging from 1 to 9. For example, 1 appears in positions 2, 11, 14, 15, and 29, giving it a total of 5 occurrences. Two shows up 4 times, and three also appears 4 times. I’ll note the counts for 4, 5, and 9 at 3 times each, while 8 has the highest count at 7. It all sums up correctly to 29.**Summarizing calculations and selections**\n\nRow 0 has distinct digit counts: 8 appears 7 times, while 1 appears 5 times, and 2 and 3 show up 4 times each. Rows 1-3 mirror row 0, leading to counts being multiplied by 4. For row 4, I counted occurrences of digits 0-9, which brings totals across all five rows into view. \n\nI also factored in recent weights, giving priority to rows 0-3, while excluding 0 entirely. For my six unique picks, I considered balancing between hot and cold digits, proposing options like 8, 3, 1, 9, 4, and 7.**Choosing scattered numbers**\n\nI’m evaluating which numbers to select—considering avoiding 2 and 5, even though they’re moderately frequent. I want to find scattered numbers, so I think about mixing hot (like 8, 3, 1, 9) with some cold numbers (like 7). I need to provide unique digits from 1-9 without any leading zeros. \n\nSo the output would be as: 1, 3, 4, 7, 8, 9. However, I’m also mindful that these numbers should avoid any sequential patterns. It’s a bit of a balancing act!**Selecting scattered numbers**\n\nI’m leaning toward choosing a combination like 1, 3, 4, 7, 8, and 9. I want my selection to be scattered, avoiding clusters of three consecutive numbers. My reasoning will highlight the weighted frequency analysis, emphasizing the recency of draws. \n\nI plan to present my numbers this way: \"1, 3, 4, 7, 8, 9 | Based on weighted frequency analysis (excluding 0): 8 (33/141) is extreme hot; 3 (22/141) and 1 (21/141) are hot; 4 (15/141) is neutral, and 7 (0/141) provides mean reversion.\"**Finalizing number selection**\n\nI feel a bit torn about the dataset showing contradictory information regarding hot and cold numbers, especially around \"7.\" I'll stick with my choice of numbers: 1, 3, 4, 7, 8, and 9. While there are adjacency concerns, alignment with historical frequency is key. I’ll present them in ascending order: \"1, 3, 4, 7, 8, 9 | Dựa trên tần suất có trọng số theo độ mới (bỏ 0): 8 (33/141) siêu nóng, 3 (22/141) và 1 (21/141) nóng, 4 (15/141) trung tính.\"**Finalizing output format**\n\nI'm deciding on my output format, sticking with single digits since the requirement is clear. I'll present the chosen numbers as \"1, 3, 4, 7, 8, 9 |...\" and include reasoning based on weighted frequency and recent counts. I'll mention \"8\" as having a long run, while 3 and 1 exceed expected frequencies. So my final line will be: \"1, 3, 4, 7, 8, 9 | Dựa trên tần suất có trọng số theo độ mới...\" while ensuring all formatting adheres to the guidelines.</think>\n\n1, 3, 4, 7, 8, 9 | Dựa trên tần suất có trọng số theo độ mới (29-11 xuất hiện 4 lần; bỏ 0): 8 rất nóng (33/141), 3 (22/141) và 1 (21/141) vượt kỳ vọng ~1/9; 9 (17/141) hơi cao; thêm 4 (15/141) trung tính để cân bằng và 7 (0/141) làm yếu tố hồi quy về trung bình; bộ số rải đều thấp-trung-cao, không theo chuỗi 1-6.",
+    "lottery_game": "Max3DPro",
+    "strategy": "AdvancedAnalysis",
+    "prediction_date": "02-12-2025"
   }
 ]

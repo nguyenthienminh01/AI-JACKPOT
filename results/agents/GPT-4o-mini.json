@@ -148,5 +148,80 @@
     "lottery_game": "Mega645",
     "strategy": "AdvancedAnalysis",
     "prediction_date": "01-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      9
+    ],
+    "reasoning": "[MonteCarlo] Dựa trên phân tích tần suất và chiến lược mô phỏng Monte Carlo, tôi đã chọn các số này vì chúng thể hiện sự kết hợp giữa các số \"hot\" từ thống kê tần suất và một số \"cold\" để đảm bảo sự ngẫu nhiên, đồng thời tránh các mẫu rõ ràng quá mức.",
+    "lottery_game": "Max3DPro",
+    "strategy": "MonteCarlo",
+    "prediction_date": "02-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      1,
+      2,
+      3,
+      5,
+      8,
+      9
+    ],
+    "reasoning": "[Frequency] Dựa trên phân tích tần suất, tôi đã chọn các số nóng như 3, 5, 9 và kết hợp với một số lạnh như 2, 8, 1 để cân bằng xác suất. Việc kết hợp này giúp tối ưu hóa khả năng trúng số trong các lần quay sau.",
+    "lottery_game": "Max3DPro",
+    "strategy": "Frequency",
+    "prediction_date": "02-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      2,
+      4,
+      5,
+      6,
+      8,
+      9
+    ],
+    "reasoning": "[RAG] Dựa trên phân tích tần suất, tôi chọn các số 08, 02, 05, 09, 04, 06 vì đây là những số có khả năng xuất hiện cao trong tương lai. Mặc dù các số \"nóng\" và \"lạnh\" không thể cải thiện cơ hội thắng, nhưng việc chọn các số phổ biến trong lịch sử có thể mang lại một chút lợi thế tâm lý cho người chơi. Tuy nhiên, cũng cần lưu ý rằng các số xuất hiện trong quá khứ không có ảnh hưởng đến các lần quay sau này, như đã được đề cập trong sách \"How to Win More Strategies for Increasing a Lottery Win\" (Norbert Henze, Hans Riedwyl).",
+    "lottery_game": "Max3DPro",
+    "strategy": "RAG",
+    "prediction_date": "02-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      2,
+      3,
+      4,
+      5,
+      8,
+      9
+    ],
+    "reasoning": "[HistoricalPattern] Dựa trên phân tích tần suất, các số 3, 5, 9, 8, 2, và 4 đã xuất hiện nhiều lần trong các kỳ trước, cho thấy chúng có khả năng cao để xuất hiện trong kết quả tiếp theo.",
+    "lottery_game": "Max3DPro",
+    "strategy": "HistoricalPattern",
+    "prediction_date": "02-12-2025"
+  },
+  {
+    "round": 1,
+    "numbers": [
+      3,
+      4,
+      6,
+      7,
+      8,
+      9
+    ],
+    "reasoning": "[AdvancedAnalysis] Dựa trên phân tích tần suất, các số 8 và 9 là những số xuất hiện thường xuyên (hot), trong khi các số 6, 3 và 7 cũng có khả năng xuất hiện cao trong tương lai. Số 0 được chọn để đảm bảo sự đa dạng, vì nó ít xuất hiện hơn.",
+    "lottery_game": "Max3DPro",
+    "strategy": "AdvancedAnalysis",
+    "prediction_date": "02-12-2025"
   }
 ]

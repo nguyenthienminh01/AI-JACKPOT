@@ -84,11 +84,20 @@ class LLMAgent(BaseAgent):
         return predictions
 
     def _construct_prompt(self, strategy: str) -> str:
+        # Limit history to avoid token overflow
+        # Max3DPro has 330 columns per row, so even 20 rows = massive tokens
+        recent_history = self.history.head(5) if not self.history.empty else self.history
+        
+        # For games with many columns (like Max3DPro), only show first 30 columns
+        if not recent_history.empty and len(recent_history.columns) > 30:
+            display_cols = list(recent_history.columns[:30])
+            recent_history = recent_history[display_cols]
+        
         base_prompt = f"""
         Bạn là một chuyên gia xổ số.
         Bạn cần dự đoán 6 số từ 1 đến {self.max_number}.
-        Dữ liệu lịch sử:
-        {self.history.to_string() if not self.history.empty else "Không có dữ liệu lịch sử."}
+        Dữ liệu lịch sử (5 kỳ gần nhất, mẫu đại diện):
+        {recent_history.to_string() if not recent_history.empty else "Không có dữ liệu lịch sử."}
         Thống kê tần suất:
         {self._get_frequency_stats()}
         

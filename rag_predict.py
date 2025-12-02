@@ -10,7 +10,7 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler("prediction.log"),
+        logging.FileHandler("prediction.log", encoding='utf-8'),
         logging.StreamHandler()
     ]
 )
@@ -19,7 +19,6 @@ class LotteryPredictor:
     """
     AI-based Lottery Prediction Engine using RAG.
     """
-    DATA_FILE = "data/power655_results.csv"
     PERSIST_DIRECTORY = "brain"
     EMBEDDING_MODEL = "all-MiniLM-L6-v2"
     
@@ -55,14 +54,14 @@ class LotteryPredictor:
         except Exception as e:
             logging.error(f"Failed to load Vector DB: {e}")
 
-    def load_history(self, limit=10) -> str:
+    def load_history(self, data_file, limit=10) -> str:
         """Loads recent lottery results from CSV."""
-        if not os.path.exists(self.DATA_FILE):
-            logging.error(f"Data file {self.DATA_FILE} not found.")
+        if not os.path.exists(data_file):
+            logging.error(f"Data file {data_file} not found.")
             return "No historical data available."
 
         try:
-            df = pd.read_csv(self.DATA_FILE)
+            df = pd.read_csv(data_file)
             recent = df.head(limit)
             return recent.to_string(index=False)
         except Exception as e:
@@ -93,61 +92,99 @@ class LotteryPredictor:
             logging.error(f"Retrieval failed: {e}")
             return []
 
-    def generate_prediction(self) -> Dict[str, Any]:
+    def generate_prediction(self, game_config) -> Dict[str, Any]:
         """
-        Main prediction workflow.
+        Main prediction workflow for a specific game.
         """
-        logging.info("Starting prediction process...")
+        game_name = game_config.get('display_name', 'Lottery')
+        data_file = game_config.get('data_file', 'data/results.csv')
+        max_num = game_config.get('max_number', 55)
+        num_count = game_config.get('numbers_count', 6)
+        
+        logging.info(f"Starting prediction process for {game_name}...")
         
         # 1. Load History
-        history_text = self.load_history(limit=10)
+        history_text = self.load_history(data_file, limit=10)
         
         # 2. Retrieve Knowledge
-        # We query for general probability concepts relevant to lottery
-        query = "probability statistics lottery prediction algorithms hot cold numbers"
+        query = f"probability statistics lottery prediction algorithms hot cold numbers {game_name}"
         knowledge_chunks = self.retrieve_knowledge(query)
         
         # 3. Construct Context (Conceptually)
-        context = f"History:\n{history_text}\n\nKnowledge:\n" + "\n".join(knowledge_chunks)
+        # context = f"History:\n{history_text}\n\nKnowledge:\n" + "\n".join(knowledge_chunks)
         
         # 4. Generate Prediction (Simulation)
-        # In a real scenario, we would send `context` to an LLM API here.
-        logging.info("Simulating AI analysis...")
+        logging.info(f"Simulating AI analysis for {game_name}...")
         
-        # Simulation Logic: Generate random numbers
-        # Power 6/55: 6 numbers from 1-55
-        numbers = sorted(random.sample(range(1, 56), 6))
-        bonus = random.randint(1, 55) # Bonus is also 1-55, can duplicate? Usually drawn from remaining? 
-        # Actually bonus is drawn from the remaining 49 balls. 
-        # But for simulation let's just pick one that isn't in numbers.
-        while bonus in numbers:
-            bonus = random.randint(1, 55)
+        # Simulation Logic: Generate random numbers based on game rules
+        if game_config.get('name') == 'Max3DPro':
+            # Max 3D Pro: Pick 2 sets of 3-digit numbers (000-999)
+            # Or just simulate a result format.
+            # Let's simulate picking 2 sets.
+            set1 = f"{random.randint(0, 999):03d}"
+            set2 = f"{random.randint(0, 999):03d}"
+            numbers = [set1, set2]
+            bonus = None # No bonus in Max 3D Pro in the same sense
+            reasoning = f"Simulation for {game_name}: Analysis of 3-digit patterns."
+        else:
+            # Standard X/N games (6/55, 6/45)
+            # Ensure we don't error if max_num < num_count (unlikely but safe)
+            pool = range(1, max_num + 1)
+            try:
+                numbers = sorted(random.sample(pool, num_count))
+                # Bonus logic (only for 6/55 really, but let's keep generic)
+                bonus = random.randint(1, max_num)
+                while bonus in numbers:
+                    bonus = random.randint(1, max_num)
+            except ValueError:
+                numbers = []
+                bonus = 0
+                logging.error(f"Invalid game config for {game_name}: max {max_num}, count {num_count}")
+
+            reasoning = f"Simulation for {game_name}: Based on frequency analysis of recent draws."
 
         return {
+            "game": game_name,
             "knowledge": knowledge_chunks,
             "numbers": numbers,
             "bonus": bonus,
-            "reasoning": "Simulation: Based on frequency analysis of recent draws and probability distribution theories retrieved from knowledge base."
+            "reasoning": reasoning
         }
 
     def run(self):
-        result = self.generate_prediction()
-        
-        print("\n" + "="*40)
-        print("      VIETLOTT POWER 6/55 PREDICTION")
-        print("="*40)
-        
-        print("\n[Relevant Knowledge Retrieved]")
-        for i, chunk in enumerate(result['knowledge']):
-            print(f"{i+1}. {chunk[:150]}...")
+        games = self.config.get('lottery_games', [])
+        if not games:
+            print("No games configured.")
+            return
+
+        print("\n" + "="*60)
+        print("      VIETLOTT AI PREDICTION ENGINE")
+        print("="*60)
+
+        for game in games:
+            if not game.get('enabled', True):
+                continue
+                
+            result = self.generate_prediction(game)
             
-        print("\n[Suggested Numbers]")
-        print(f"Main Numbers: {result['numbers']}")
-        print(f"Bonus Number: {result['bonus']}")
-        
-        print("\n[Reasoning]")
-        print(result['reasoning'])
-        print("="*40 + "\n")
+            print(f"\n>>> PREDICTION FOR: {result['game'].upper()}")
+            print("-" * 40)
+            
+            print("[Relevant Knowledge]")
+            for i, chunk in enumerate(result['knowledge']):
+                content = chunk['content'][:100].replace('\n', ' ')
+                print(f"  * {content}...")
+                
+            print("\n[Suggested Numbers]")
+            if result['bonus']:
+                print(f"  Main Numbers: {result['numbers']} | Bonus: {result['bonus']}")
+            else:
+                print(f"  Numbers: {result['numbers']}")
+            
+            print(f"\n[Reasoning]\n  {result['reasoning']}")
+            print("-" * 40)
+            
+        print("\n" + "="*60 + "\n")
 
 if __name__ == "__main__":
     predictor = LotteryPredictor()

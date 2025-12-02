@@ -63,6 +63,9 @@ def run_agents():
         
         # Loop through each lottery game
         for game in lottery_games:
+            if not game.get('enabled', True):
+                continue
+                
             game_name = game.get('name', 'Unknown')
             logger.info(f"  [{game_name}] Initializing predictions...")
             

@@ -7,6 +7,7 @@ lottery_games:
     numbers_count: 6
     max_number: 55
     table_class: "table-mini-result power-mini"
+    enabled: false
     
   - name: "Mega645"
     display_name: "Mega 6/45"
@@ -15,6 +16,16 @@ lottery_games:
     numbers_count: 6
     max_number: 45
     table_class: "table-mini-result"
+    enabled: false
+
+  - name: "Max3DPro"
+    display_name: "Max 3D Pro"
+    source_url: "https://www.ketquadientoan.com/ket-qua-xo-so-dien-toan-max3d-pro"
+    data_file: "data/max3dpro_results.csv"
+    numbers_count: 6
+    max_number: 9
+    table_class: "box-ketqua" # Not strictly used by new crawler but good for consistency
+    enabled: true
 
 # Crawl settings (applies to all games)
 crawl:
@@ -34,27 +45,27 @@ agents:
   - name: "GPT-4o-mini"
     provider: "Groq"
     model: "gpt-4o-mini"
-    api_key: "YOUR-API-KEY"
+    api_key: "sk-C8EH9FRWxrpmv6XIoql9Zh0IBL4BVy2BhBRRXHtQjocsXtC0"
     base_url: "https://gpt1.shupremium.com/v1"
     enabled: true
 
   - name: "gemini-2.5-flash"
     provider: "Google"
     model: "gemini-2.5-flash"
-    api_key: "YOUR-API-KEY"
+    api_key: "AIzaSyAapRm66iT6Z0oI7VlUuznGBvUPqb-rahQ"
     enabled: true
 
   - name: "gpt-5-mini"
     provider: "OpenAI"
     model: "gpt-5-mini"
-    api_key: "YOUR-API-KEY"
+    api_key: "sk-C8EH9FRWxrpmv6XIoql9Zh0IBL4BVy2BhBRRXHtQjocsXtC0"
     base_url: "https://gpt1.shupremium.com/v1"
     enabled: true
 
   - name: "gpt-5"
     provider: "OpenAI"
     model: "gpt-5"
-    api_key: "YOUR-API-KEY"
+    api_key: "sk-C8EH9FRWxrpmv6XIoql9Zh0IBL4BVy2BhBRRXHtQjocsXtC0"
     base_url: "https://gpt1.shupremium.com/v1"
     enabled: true
   
